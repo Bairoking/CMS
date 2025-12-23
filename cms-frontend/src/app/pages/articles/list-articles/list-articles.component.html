@@ -1,0 +1,22 @@
+<h2>Published Articles</h2>
+
+<div *ngFor="let a of articles" class="card">
+  <h3>{{ a.title }}</h3>
+  <p>{{ a.content }}</p>
+
+  <!-- EDIT -->
+  <a
+    *ngIf="can('edit')"
+    [routerLink]="['/articles/edit', a._id]"
+  >
+    Edit
+  </a>
+
+  <!-- DELETE -->
+  <button
+    *ngIf="can('delete')"
+    (click)="delete(a._id)"
+  >
+    Delete
+  </button>
+</div>

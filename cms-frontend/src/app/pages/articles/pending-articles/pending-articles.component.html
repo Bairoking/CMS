@@ -1,0 +1,18 @@
+<h2>Pending Articles</h2>
+
+<div *ngFor="let a of pending" class="card">
+  <h3>{{ a.title }}</h3>
+
+  <!-- ONLY manager & superadmin -->
+  <button
+    *ngIf="canPublish()"
+    (click)="publish(a._id)">
+    Publish
+  </button>
+
+  <button
+    *ngIf="canPublish()"
+    (click)="unpublish(a._id)">
+    Unpublish
+  </button>
+</div>

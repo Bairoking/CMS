@@ -1,0 +1,26 @@
+<h2>Access Matrix</h2>
+
+<table class="matrix">
+  <thead>
+    <tr>
+      <th>Role</th>
+      <th *ngFor="let p of permissions">
+        {{ p | titlecase }}
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let role of roles">
+      <td class="role-name">{{ role.name }}</td>
+
+      <td *ngFor="let p of permissions">
+        <input
+          type="checkbox"
+          [checked]="hasPermission(role, p)"
+          (change)="togglePermission(role, p)"
+        />
+      </td>
+    </tr>
+  </tbody>
+</table>

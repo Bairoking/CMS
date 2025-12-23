@@ -1,0 +1,14 @@
+<h2>Create Role</h2>
+
+<input [(ngModel)]="name" placeholder="Role name">
+
+<div *ngFor="let p of allPermissions">
+  <label>
+    <input type="checkbox"
+      [checked]="permissions.includes(p)"
+      (change)="togglePermission(p)">
+    {{ p }}
+  </label>
+</div>
+
+<button (click)="createRole()">Create Role</button>

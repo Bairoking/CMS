@@ -1,0 +1,41 @@
+<nav class="sidebar">
+
+  <a routerLink="/dashboard">Dashboard</a>
+
+  <!-- VIEW -->
+  <a *ngIf="can('view')" routerLink="/articles">
+    Articles
+  </a>
+
+  <!-- CREATE -->
+  <a *ngIf="can('create')" routerLink="/articles/create">
+    Create Article
+  </a>
+
+  <!-- PUBLISH -->
+  <a *ngIf="can('publish')" routerLink="/articles/pending">
+    Pending Approval
+  </a>
+
+  <!-- ADMIN -->
+  <a
+    *ngIf="role === 'superadmin' || role === 'manager'"
+    routerLink="/admin/users"
+  >
+    Manage Users
+  </a>
+
+  <a
+    *ngIf="role === 'superadmin'"
+    routerLink="/admin/access-matrix"
+  >
+    Access Matrix
+  </a>
+
+  <!--  LOGOUT -->
+  <hr />
+  <button class="logout-btn" (click)="logout()">
+    Logout
+  </button>
+
+</nav>

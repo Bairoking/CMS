@@ -1,0 +1,13 @@
+<h2>Edit Article</h2>
+
+<form [formGroup]="form" (ngSubmit)="save()">
+
+  <input formControlName="title" placeholder="Title">
+
+  <textarea formControlName="content" placeholder="Content"></textarea>
+
+  <button type="submit" [disabled]="loading">Save</button>
+
+</form>
+
+<p *ngIf="error" class="error">{{ error }}</p>

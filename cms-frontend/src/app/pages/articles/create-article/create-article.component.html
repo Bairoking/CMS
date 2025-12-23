@@ -1,0 +1,24 @@
+<h2>Create Article</h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+
+  <label>Title</label>
+  <input type="text" formControlName="title" />
+
+  <small *ngIf="form.controls.title.touched && form.controls.title.invalid">
+    Title is required
+  </small>
+
+  <label>Content</label>
+  <textarea rows="6" formControlName="content"></textarea>
+
+  <small *ngIf="form.controls.content.touched && form.controls.content.invalid">
+    Content is required
+  </small>
+
+  <button type="submit" [disabled]="loading">
+    {{ loading ? 'Saving...' : 'Create Article' }}
+  </button>
+
+  <p class="error" *ngIf="error">{{ error }}</p>
+</form>

@@ -1,0 +1,20 @@
+.matrix {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.matrix th,
+.matrix td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: center;
+}
+
+.role-name {
+  font-weight: bold;
+  text-transform: capitalize;
+}
+
+h2 {
+  margin-bottom: 1rem;
+}
